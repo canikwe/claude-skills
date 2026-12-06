@@ -35,44 +35,45 @@ If one is open, you'll **update** it instead of creating a new one. Read its cur
 3. Sort each item into one of two groups:
    - **Listed:** every PR that changes the app, its config or its deploy, including Dependabot PRs that change runtime dependencies.
    - **Housekeeping:** backmerges from `main` (commits with no PR, made by `canikwe-gitflow`, or titled "Merge branch 'main' into staging"), and Dependabot PRs that only touch dev dependencies, CI actions or other tooling that doesn't ship with the app.
-4. Collect every breaking change from the listed PRs' warning blocks. Each one that needs a manual step outside CI/CD, such as a new env var or a one-off migration, also becomes a deploy step.
+4. Collect every breaking change from the listed PRs' 🚨 Breaking lines. Each one that needs a manual step outside CI/CD, such as a new env var or a one-off migration, also becomes a deploy step.
 
 ## Step 3: Draft from the template
-Copy the template exactly. Delete the parts marked optional when they don't apply. Don't add, rename or reorder sections.
+Both templates follow the shared PR template in `canikwe/.github` (`.github/pull_request_template.md`), so PRs opened by hand and by this skill look the same. Copy the template exactly. Delete the parts marked optional when they don't apply. Don't add, rename or reorder sections.
 
 ### Regular template
 ```
-This PR <what it does, in one or two plain sentences>.
-
-> [!WARNING]
-> **Breaking change:** <what breaks, who is affected, and what they must do>.
-
+## Issue
 Closes #<n>
 
-## Why
-<Optional: only when there is no tracking link. One to three sentences on the problem this solves.>
-
-## Changes
+## What changed
+- **🚨 Breaking:** <Optional: what breaks, who is affected, and what they must do.>
 - <A feature added, a bug fixed, or a refactor point>
 - <One bullet per meaningful change, in plain language>
 
+## Why
+<Optional: one to three sentences on the problem this solves. Delete it when the issue already explains it.>
+
 ## Testing
-- Automated: <suites or specs that ran, and their result>
-- Manual QA: <what was checked by hand, and how>
-- [ ] <Testing still to do: a check by hand, a CI run, logs or metrics to watch after deploy>
+- Automated: <suites or specs that ran locally, and their result>
+- [x] <A check that's done: CI passing on this PR, or a check by hand>
+- [ ] <A check still to do: CI, a check by hand, logs or metrics to watch after deploy>
 ```
 
 ### Release template
 ```
-This PR releases <n> changes from `staging` to `main`. <Two to four plain sentences of release notes: what users or developers get, grouped by theme when the PRs are unrelated.>
+## Issue
+Release of `staging` into `main`. Merge with **Create a merge commit**.
 
-> [!WARNING]
-> **Breaking change (#<n>):** <what breaks, who is affected, and what they must do>.
+## What changed
+<Two to four plain sentences of release notes: what users or developers get, grouped by theme when the PRs are unrelated.>
 
-## Included PRs
 | PR | Title | Labels |
 |---|---|---|
 | #<n> | <title as it is on GitHub> | <labels, comma-separated, or blank> |
+
+**🚨 Breaking (#<n>):** <what breaks, who is affected, and what they must do>.
+
+Also included: <housekeeping, e.g. "2 backmerges from `main`, and Dependabot updates to dev dependencies (#80, #81)".>
 
 ## Deploy steps
 <Optional: only for steps outside the normal CI/CD flow.>
@@ -80,41 +81,48 @@ This PR releases <n> changes from `staging` to `main`. <Two to four plain senten
 
 ## Testing
 - Staging: <what was checked on the staging deploy>
-- [ ] <Checks still to do after the production deploy>
-
-Also included: <housekeeping, e.g. "2 backmerges from `main`, and Dependabot updates to dev dependencies (#80, #81)".>
+- [x] <A check that's done, such as CI passing on this PR>
+- [ ] <Checks still to do, such as after the production deploy>
 ```
 
 ### Rules for each part
 - **Title:**
   - Regular: plain English that describes the work at a high level. No ticket IDs, no `feat:` prefixes, no file names.
   - Release: `Release <YYYY-MM-DD>: <short summary>`, using the date the PR is opened. The summary is a few words naming the main change, not a list of every PR. When updating an open release PR, keep its date and rewrite the summary to cover every PR now in the table.
-- **Summary:** starts with "This PR". Say what changes for someone using or working on the code, not how. In a release, `<n>` counts the rows in the Included PRs table, and the release notes cover only those PRs.
-- **Breaking change:** when nothing breaks, delete the block entirely; don't write "Breaking changes: none". Keep it only when something breaks, such as a changed API, a removed env var, a migration that needs a manual step or a dropped runtime version. Use one block per breaking change. In a release, carry over each breaking change from the included PR it came from, with its number, and update it to what's still true at release time, such as a step already done on staging.
-- **Tracking link (regular only):** when merging the PR should close the issue, use `Fixes #<n>` for a bug fix and `Closes #<n>` for anything else. Use `Part of #<n>` when it shouldn't close the issue, and a full URL for issues in other repos or trackers. When there's no tracking link, delete that line and write the **Why** section instead. When there is one, delete **Why**: the ticket should already explain it. Release PRs have neither: their issues closed when each PR merged into `staging`.
-- **Changes (regular only):** list what the diff does. Don't list files, and don't include work that isn't in the diff.
-- **Included PRs (release only):** one row per listed PR, oldest first. Housekeeping goes only in the "Also included" line, never in the table, the release notes or the deploy steps. Delete the "Also included" line when there is no housekeeping.
+- **Issue:**
+  - Regular: when merging the PR should close the issue, use `Fixes #<n>` for a bug fix and `Closes #<n>` for anything else. Use `Part of #<n>` when it shouldn't close the issue, and a full URL for issues in other repos or trackers. When there's no tracking link, delete the Issue section and write the **Why** section.
+  - Release: always the fixed line in the template. Release PRs close no issues: they closed when each PR merged into `staging`.
+- **What changed:**
+  - Regular: list what the diff does, for someone using or working on the code. Don't list files, and don't include work that isn't in the diff.
+  - Release: the release notes, then the table. `<n>` and the release notes cover only the PRs in the table. One row per listed PR, oldest first. Housekeeping goes only in the "Also included" line, never in the table, the release notes or the deploy steps. Delete the "Also included" line when there is no housekeeping.
+- **🚨 Breaking:** when nothing breaks, delete it entirely; don't write "Breaking changes: none". Keep it only when something breaks, such as a changed API, a removed env var, a migration that needs a manual step or a dropped runtime version. Use one per breaking change, first in What changed. In a release, carry over each breaking change from the included PR it came from, with its number, and update it to what's still true at release time, such as a step already done on staging.
+- **Why:** required when there's no tracking link. When there is one, delete Why unless the issue doesn't explain the reason for this PR. Release PRs have no Why: the release notes cover it.
 - **Deploy steps (release only):** only steps someone has to do by hand in production, outside the normal CI/CD flow, such as setting an env var or running a one-off migration. Say whether each one happens before or after merging, and which PR it comes from. Delete the section when there are none.
-- **Manual steps in a regular PR:** a regular PR has no Deploy steps section. When it needs a manual step before production, put the step in its warning block, so the release PR can collect it.
-- **Testing:** testing that's done goes first, as plain bullets that say what ran and the result. Testing still to do goes last, as unchecked checkboxes (`- [ ]`), one per check, so reviewers can tick them off on GitHub. Leave out any line with nothing to report; if no testing has happened yet, the section is all checkboxes. Never list a test as done unless you saw it pass, or I told you it passed (then say so, like "run locally by the author").
-- **Length:** aim for under 200 words in the body, not counting the Included PRs table or the attribution footer. If it runs long, cut the Changes bullets or release notes to what a reviewer needs.
+- **Manual steps in a regular PR:** a regular PR has no Deploy steps section. When it needs a manual step before production, put the step in its 🚨 Breaking line, so the release PR can collect it.
+- **Testing:** in this order:
+  1. Automated runs that finished, as plain bullets that say what ran and the result. In a release, what was checked on staging.
+  2. Checks that are done, as ticked checkboxes (`- [x]`): CI passing on this PR, or a check by hand.
+  3. Checks still to do, as unticked checkboxes (`- [ ]`), one per check, so reviewers can tick them off on GitHub.
+
+  Leave out any line with nothing to report. Never mark a test as done unless you saw it pass, or I told you it passed (then say so, like "run locally by the author").
+- **Length:** aim for under 200 words in the body, not counting the Included PRs table or the attribution footer. If it runs long, cut the What changed bullets or release notes to what a reviewer needs.
 - **Attribution:** end with the attribution footer the session asks for, unless the repo is personal self-presentation content, like a profile README.
 
 ### Good vs. bad
 - Title, good: "Rename the README to myBudee and label the 2019 demo". Bad: "feat(readme): update README.md (#61)". (Prefix, file name and ticket ID.)
-- Summary, good: "This PR lets users reset their password from the login page." Bad: "This PR adds a `PasswordResetController` and two routes." (That's how, not what changes.)
+- What changed, good: "Users can reset their password from the login page." Bad: "Adds a `PasswordResetController` and two routes." (That's how, not what changes.)
 - Testing, good: "Automated: `npm test`, 42 passed." Bad: "Tests pass." (Which tests? Did you see them run?)
 - Release notes, good: "Users can now reset their password. The API also moves to Node 24." Bad: "Various fixes and improvements, plus 2 backmerges and a Dependabot bump to eslint." (Vague, and it lists housekeeping.)
 
 ## Step 4: Check the copy
 Check your own work before I see it. Confirm each of these and fix any that fail:
+- [ ] The sections are the template's, in its order, with nothing added, renamed or reordered.
 - [ ] Every claim matches the diff or the included PRs: names, versions, commands and behavior. Check them in the code or on GitHub; don't recall them from memory.
-- [ ] Testing lists finished testing first as bullets, and testing still to do last as `- [ ]` checkboxes. Every finished test is one you saw pass or I reported passing.
+- [ ] Testing lists finished automated runs first as bullets, then `- [x]` for done checks, then `- [ ]` for checks still to do. Every done item is one you saw pass or I reported passing.
 - [ ] The title follows the rule for its mode.
-- [ ] The summary starts with "This PR".
-- [ ] Every breaking change has a warning block, and there's no warning block if nothing breaks.
-- [ ] Release: every deploy step is a manual step outside CI/CD, says before or after merging, and names its PR. Regular: any manual step is in the warning block.
-- [ ] Regular: there's either a tracking link or a Why section, not both and not neither.
+- [ ] Every breaking change has a 🚨 Breaking line first in What changed, and there's none if nothing breaks.
+- [ ] Release: every deploy step is a manual step outside CI/CD, says before or after merging, and names its PR. Regular: any manual step is in the 🚨 Breaking line.
+- [ ] Regular: there's an Issue section, a Why section, or both; never neither.
 - [ ] Release: every listed PR is in the table with its GitHub title and labels; no backmerge or dev-only Dependabot PR is in the table, the release notes or the deploy steps.
 - [ ] The body is under 200 words, counted with `wc -w` without the table or the footer.
 - [ ] Plain language, with no filler or hype.
