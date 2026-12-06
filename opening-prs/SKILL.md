@@ -1,6 +1,6 @@
 ---
 name: opening-prs
-description: Chine's procedure for drafting and opening GitHub pull requests, both regular PRs for one piece of work and release PRs from staging into main. Use whenever asked to open, create, draft, write up or rewrite a PR or its description, to "commit and PR" a change, or to cut, open, update or prepare a release, even if the user doesn't mention a template.
+description: Procedure for drafting and opening GitHub pull requests, both regular PRs for one piece of work and release PRs from staging into main. Use whenever asked to open, create, draft, write up or rewrite a PR or its description, to "commit and PR" a change, or to cut, open, update or prepare a release, even if the user doesn't mention a template.
 ---
 
 # Opening pull requests
@@ -117,6 +117,7 @@ Also included: <housekeeping, e.g. "2 backmerges from `main`, and Dependabot upd
 ## Step 4: Check the copy
 Check your own work before I see it. Confirm each of these and fix any that fail:
 - [ ] The sections are the template's, in its order, with nothing added, renamed or reordered.
+- [ ] If the repo has a `CHANGELOG.md`, the PR adds an entry for its change in the file's own format.
 - [ ] Every claim matches the diff or the included PRs: names, versions, commands and behavior. Check them in the code or on GitHub; don't recall them from memory.
 - [ ] Testing lists finished automated runs first as bullets, then `- [x]` for done checks, then `- [ ]` for checks still to do. Every done item is one you saw pass or I reported passing.
 - [ ] The title follows the rule for its mode.
