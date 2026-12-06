@@ -13,7 +13,7 @@ My user-level [Claude Code skills](https://docs.claude.com/en/docs/claude-code/s
 
 ```bash
 git clone https://github.com/canikwe/claude-skills.git <clone-dir>
-ln -s <clone-dir> ~/.claude/skills
+ln -s "$(cd <clone-dir> && pwd)" ~/.claude/skills
 ```
 
 The `.gitignore` is an allowlist. A new skill folder stays private until it gets a `!/<name>/` line there.
