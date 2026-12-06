@@ -1,0 +1,7 @@
+# Allowlist: everything is ignored unless listed below, so a new skill
+# stays private until it's added here.
+/*
+!/.gitignore
+!/README.md
+!/opening-prs/
+!/writing-issues/
