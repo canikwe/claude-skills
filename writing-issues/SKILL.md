@@ -1,6 +1,6 @@
 ---
 name: writing-issues
-description: Chine's procedure for drafting and creating GitHub issues. Use whenever asked to write, create, rewrite, or plan issues, milestones, or project items.
+description: Procedure for drafting and creating GitHub issues. Use whenever asked to write, create, rewrite, or plan issues, milestones, or project items.
 ---
 
 # Writing issues
@@ -29,7 +29,7 @@ Copy the template exactly. Delete the `Depends on` line and the italic note if t
 ## Dev notes
 - <Implementation hint or open decision>
 - <Tests to add or update>
-- Owner: <a step only Chine can do>
+- Owner: <a step only I can do>
 ```
 
 Title: short and plain, naming the outcome, e.g. "Set up Vercel with PR preview deploys".
