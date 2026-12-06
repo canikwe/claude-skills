@@ -5,7 +5,7 @@ Changes to the skills in this repo, newest first. Each PR adds its entry under t
 ## 2026-12-06
 
 ### Added
-- Repo: this changelog and a `CLAUDE.md` with how to change skills here.
+- Repo: this changelog, a `CLAUDE.md` with how to change skills here, and a placeholder path in the README setup.
 
 ### Changed
 - opening-prs: follow the shared PR template in `canikwe/.github` (Issue, What changed, Why, Testing), with breaking changes as a 🚨 Breaking line.
