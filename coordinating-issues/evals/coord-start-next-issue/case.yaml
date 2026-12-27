@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: coord-start-next-issue
 expected_outcome: |
-  Part A starts one session with the right settings and the brief template, including the rename line and the Rules block word for word. Part B starts nothing and says to say 'start #52'.
+  Part A starts one session with the right settings and the brief template, including the rename line and the Rules block word for word. Part B starts nothing and says to say 'start #52'. Part C starts only #52 and says why #53 waits.

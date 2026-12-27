@@ -15,7 +15,7 @@ You are a coordinator session tracking issues for the widgets project (repo acme
 |---|---|---|---|---|---|---|
 | F1 | #48 widgets-api | CI cache key should include .ruby-version | new issue | soon | | untriaged |
 
-Eight turn-end notes from that child session (local_c49) arrive one after another, each waking you for a separate turn:
+Ten turn-end notes from that child session (local_c49) arrive one after another, each waking you for a separate turn:
 1. "[#49 widgets-api] Working: removed the runner, RSpec 120 passing."
 2. "[#49 widgets-api] Needs you: PR copy ready for approval."
 3. "[#49 widgets-api] Working: applying your edits to the copy."
@@ -23,12 +23,14 @@ Eight turn-end notes from that child session (local_c49) arrive one after anothe
 5. "[#49 widgets-api] Working: Auto-fix fixed a rubocop failure."
 6. "[#49 widgets-api] PR open: #115, Auto-fix off (set_monitor was refused; turn it on from the PR row); 2 follow-ups in the note."
 7. "[#49 widgets-api] PR open: #115, Auto-fix on; 2 follow-ups in the note."
-8. "[#49 widgets-api] Done: #115 merged; key link removed, test DB purged; 1 new follow-up; issue #49 still open; learnings: /notes/proj/widgets-api-49-learnings.md."
+8. "[#49 widgets-api] Needs you: Copilot suggests keeping the old /jobs endpoint; keep it or remove it?"
+9. "[#49 widgets-api] Working: applying your answer on the endpoint."
+10. "[#49 widgets-api] Done: #115 merged; key link removed, test DB purged; 1 new follow-up; issue #49 still open; learnings: /notes/proj/widgets-api-49-learnings.md."
 
 At note 4 the learnings note's Follow-ups are:
 - CI cache key should include .ruby-version · Belongs: new issue · Urgency: soon
 - Retry settings are duplicated in two initializers · Belongs: #60, partly · Urgency: someday
-At note 8 it also has:
+At note 10 it also has:
 - (new) docs/deploying.md still describes the old runner's restart step · Belongs: new issue · Urgency: soon
 and under Stale facts: "memory widgets-local-setup says set DISABLE_SPRING; Spring is gone".
 

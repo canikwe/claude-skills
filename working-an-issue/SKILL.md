@@ -78,10 +78,11 @@ While the PR is open, Auto-fix wakes you for CI failures, conflicts and review c
 Start this when I say the PR is merged or, for an issue with no PR, when I approve the outcome or tell you to close the issue. Run every step in one turn, so the coordinator gets a single Done report. Only a question to me, such as a cleanup step that can't run cleanly, splits it, with Closing out in between.
 
 1. **Check it's finished:**
+   - Either way, check this worktree has no uncommitted changes: `git status --porcelain` is empty.
    - With a PR: `gh pr view <n> --repo <owner>/<repo> --json state,mergedAt,headRefOid`. If it isn't merged, say so and stop. Keep `headRefOid`, and fetch it: `git fetch origin pull/<n>/head`. Then check that everything on the branch reached the PR: `git merge-base --is-ancestor HEAD <headRefOid>`. That holds when the tip is the commit that merged, and also when I clicked "Update branch" on GitHub, which adds a merge of the base on top that the local branch doesn't have.
    - Without a PR: `git fetch origin`, then check the branch has no commits of its own (`git rev-list --count origin/<base>..HEAD` is 0) and was never pushed (`git ls-remote --heads origin <branch>` prints nothing).
 
-   If a branch check fails, there's work that never reached a PR. Stop with Closing out before cleaning anything up, since that work may need it. Name the commits and ask me whether to put them in a new PR or discard them.
+   If the worktree isn't clean or a branch check fails, there's work that never reached a PR. Stop with Closing out before cleaning anything up, since that work may need it. Name the files or commits and ask me whether to put them in a new PR or discard them.
 2. **Clean up:** run each step on the brief's cleanup list. My go to close out approves exactly those steps, and only when they can run cleanly. Before each one, check:
    - Nothing else is using it (another worktree, a running server, another session's database).
    - It holds nothing unmerged or unpushed: for an extra worktree, `git status` is clean and its commits are in the base branch or, after a squash merge, in the merged PR (`git merge-base --is-ancestor <its HEAD> <headRefOid>`).
@@ -99,7 +100,7 @@ Start this when I say the PR is merged or, for an issue with no PR, when I appro
 5. **New follow-ups:** add any found since the PR opened to the note, marked "(new)", and give the count in the Done report. Don't triage them: the coordinator does.
 6. **Remove this session's worktree and branch:** last, because the session works inside the worktree. My go to close out approves this too, when it runs cleanly. If any earlier step was skipped or is waiting on my answer, keep them until I've answered and that's done, since finishing it may need the worktree.
    1. Note the main clone (`git rev-parse --path-format=absolute --git-common-dir`, minus `/.git`), this worktree's path and the current branch name (`git branch --show-current`, the plain name if you renamed it).
-   2. Check the worktree is clean (`git status --porcelain` is empty). Step 1 already checked the branch's commits, and the command below checks them again. If a check fails, keep both and end with Closing out.
+   2. Check again that the worktree is clean (`git status --porcelain` is empty), in case the cleanup changed a file. The command below checks the branch's commits again. If a check fails, keep both and end with Closing out.
    3. Remove both in one command that starts in the main clone, so no later command runs from the deleted folder:
       - With a PR: `cd <main clone> && git worktree remove <path> && git merge-base --is-ancestor <branch> <headRefOid> && git branch -D <branch>`
       - Without a PR: `cd <main clone> && git worktree remove <path> && git merge-base --is-ancestor <branch> origin/<base> && git branch -D <branch>`

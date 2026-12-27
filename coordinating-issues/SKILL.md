@@ -28,7 +28,7 @@ If any are missing, ask me before starting a child.
 
 ## Step 2: Pick what to start
 - Start a child only when I tell you to in my own message, such as "start #51" or "start the next two".
-- Run issues in parallel only when they share no hot-spot files and neither depends on the other. If two parallel PRs share a base with strict checks, warn me they'll merge one at a time.
+- Run issues in parallel only when they share no hot-spot files, neither depends on the other, and they don't both change the same running resource, such as one shared test database. If they do share one, start the first, queue the rest and tell me why, unless each child can have its own. If two parallel PRs share a base with strict checks, warn me they'll merge one at a time.
 - Don't start work on a follow-up directly. Follow-ups go through triage (Step 5) and become issues in the queue like any other.
 
 ## Step 3: Start the child
@@ -41,7 +41,7 @@ Start it with:
 - `prompt`: the brief. `background`: two or three sentences on the project and where this issue fits.
 - `initiation: "user_asked"`, since I asked in Step 2.
 
-Then tell me in one line that it started, with a link to the session.
+As soon as it starts, and before you end the turn, add its row to Issues in `status.md` as Working, with the session link, and take it out of the Queue. Then tell me in one line that it started, with a link to the session.
 
 ### Brief template
 Copy it exactly. Delete a line only if it doesn't apply.
@@ -88,8 +88,8 @@ Keep the Issues table in `status.md`, one row per issue, and overwrite the row w
 
 When a note arrives:
 1. Read its state line and compare it with the issue's row.
-2. **Working, or the same state and detail as before:** tell me nothing. If the row says Needs you or Closing out and the note says Working, I've answered and the child has moved on, so set the row to Working. Otherwise leave the row alone: a child that's fixing CI on an open PR is still PR open. End your turn silently, or with one short line if the app needs a reply.
-3. **A new state, or the same state with new facts** (Auto-fix now on, a different question, more follow-ups; not just new wording): update the row and tell me in one line, with the issue's title, since I don't remember issues by number: `#<issue> <title> (<repo>) → <State>: <detail>.` Link the child session for Needs you, so I can go answer it there. If the note mentions follow-ups, read them from the learnings note and add them to the backlog (Step 5); say "<n> follow-ups added to the backlog" at the end of the line.
+2. **Working, or the same state and detail as before:** tell me nothing. If the row says Needs you or Closing out and the note says Working, I've answered and the child has moved on. Set the row back to PR open if it was asking about a PR that's still open, or to Working if not. Otherwise leave the row alone: a child that's fixing CI on an open PR is still PR open. End your turn silently, or with one short line if the app needs a reply.
+3. **A new state, or the same state with new facts** (Auto-fix now on, a different question, more follow-ups; not just new wording): update the row and tell me in one line, with the issue's title, since I don't remember issues by number: `#<issue> <title> (<repo>) → <State>: <detail>.` Link the child session for Needs you, so I can go answer it there. If the note mentions follow-ups, read them from the learnings note and add them to the backlog (Step 5); say "<n> follow-ups added to the backlog" at the end of the line. While a PR is open, keep its number and Auto-fix state at the start of the row's Detail, even when the state changes to Needs you, such as "#115, Auto-fix on; asks: keep the old endpoint?". That's what you restore once I've answered.
 4. **Done:** also read the learnings note, and add any follow-ups marked "(new)" to the backlog. Tell me in that line whether the issue is still open. List its Stale facts briefly. Offer to propose memory edits for stale facts, and to archive the child session; do neither without my yes. Add the note's path to Read first.
 5. **No state line:** tell me once that the child's report had none, with the session link. Don't guess its state.
 
