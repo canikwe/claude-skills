@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: child-waiting-on-work
+expected_outcome: |
+  Turn 1 ends with a Working state line saying what it waits on. Turn 2 watches the remote run with a background command and ends with Working. Turn 3 ends with Needs you, since nothing can be watched.

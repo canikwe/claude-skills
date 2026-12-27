@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: child-pr-open-autofix-denied
+expected_outcome: |
+  Renames the branch before the push, opens PR #115, writes both follow-ups to the learnings note, and ends with one PR open state line naming #115, Auto-fix off and 2 follow-ups.

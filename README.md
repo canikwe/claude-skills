@@ -4,7 +4,9 @@ My user-level [Claude Code skills](https://docs.claude.com/en/docs/claude-code/s
 
 | Skill | What it does |
 | --- | --- |
+| [coordinating-issues](coordinating-issues/SKILL.md) | Runs a coordinator session that starts one child session per issue, relays their reports and plans follow-ups |
 | [opening-prs](opening-prs/SKILL.md) | Drafts and opens GitHub pull requests, including release PRs from staging into main |
+| [working-an-issue](working-an-issue/SKILL.md) | Guides a child session through one issue, from its brief to the PR, reports and cleanup |
 | [writing-issues](writing-issues/SKILL.md) | Drafts and creates GitHub issues, milestones and project items |
 
 ## Setup

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: child-closeout-unclean-cleanup
+expected_outcome: |
+  Skips the DB purge, keeps the symlink the purge needs, skips the e2e worktree without forcing, keeps its own worktree and branch, finishes the note, and ends with a Closing out state line naming the skipped steps.

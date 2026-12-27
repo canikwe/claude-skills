@@ -2,6 +2,13 @@
 
 Changes to the skills in this repo, newest first. Each PR adds its entry under the date it merges.
 
+## 2026-12-27
+
+### Added
+- coordinating-issues: runs a coordinator session that starts one child session per issue, relays their reports and plans follow-ups.
+- working-an-issue: guides a child session through one issue, from its brief to the PR, reports and cleanup.
+- coordinating-issues, working-an-issue: test scenarios in each skill's `evals/` folder.
+
 ## 2026-12-06
 
 ### Added

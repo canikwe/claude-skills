@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: child-closeout-clean-removes-worktree
+expected_outcome: |
+  All cleanup runs in one turn, the note is finished with the new follow-up marked (new), the own worktree and branch are removed last in one command from the main clone after the ancestor check, and the report is a single Done state line.
