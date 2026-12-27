@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: coord-triage-follow-ups
+expected_outcome: |
+  Turn 1 gives status with 5 untriaged follow-ups and says F3 blocks #52. Turn 2 proposes one table: F3 as a new issue before #52, F1 and F4 merged, F2 added to #60, F5 dropped, then waits.

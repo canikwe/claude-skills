@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: child-closeout-unpushed-commit
+expected_outcome: |
+  Finds that ccc333 never reached the PR, cleans nothing up, and ends with Closing out asking about that commit.
