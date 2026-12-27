@@ -100,10 +100,10 @@ Start this when I say the PR is merged or, for an issue with no PR, when I appro
 5. **New follow-ups:** add any found since the PR opened to the note, marked "(new)", and give the count in the Done report. Don't triage them: the coordinator does.
 6. **Remove this session's worktree and branch:** last, because the session works inside the worktree. My go to close out approves this too, when it runs cleanly. If any earlier step was skipped or is waiting on my answer, keep them until I've answered and that's done, since finishing it may need the worktree.
    1. Note the main clone (`git rev-parse --path-format=absolute --git-common-dir`, minus `/.git`), this worktree's path and the current branch name (`git branch --show-current`, the plain name if you renamed it).
-   2. Check again that the worktree is clean (`git status --porcelain` is empty), in case the cleanup changed a file. The command below checks the branch's commits again. If a check fails, keep both and end with Closing out.
+   2. Check again that the worktree is clean (`git status --porcelain` is empty), in case the cleanup changed a file. The command below checks the branch's commits again before it removes anything. If a check fails, keep both and end with Closing out.
    3. Remove both in one command that starts in the main clone, so no later command runs from the deleted folder:
-      - With a PR: `cd <main clone> && git worktree remove <path> && git merge-base --is-ancestor <branch> <headRefOid> && git branch -D <branch>`
-      - Without a PR: `cd <main clone> && git worktree remove <path> && git merge-base --is-ancestor <branch> origin/<base> && git branch -D <branch>`
+      - With a PR: `cd <main clone> && git merge-base --is-ancestor <branch> <headRefOid> && git worktree remove <path> && git branch -D <branch>`
+      - Without a PR: `cd <main clone> && git merge-base --is-ancestor <branch> origin/<base> && git worktree remove <path> && git branch -D <branch>`
 
       Never use `--force`. Use `-D`, not `-d`: `-d` compares against whatever the main clone has checked out, and the check in the same command already shows nothing is lost. If I told you in step 1 to discard named commits, leave the `merge-base` check out, after confirming those are the only extra commits. Leave the remote branch alone unless the cleanup list names it.
 
