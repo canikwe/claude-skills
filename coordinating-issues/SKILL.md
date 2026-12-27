@@ -89,7 +89,7 @@ Keep the Issues table in `status.md`, one row per issue, and overwrite the row w
 When a note arrives:
 1. Read its state line and compare it with the issue's row.
 2. **Working, or the same state and detail as before:** tell me nothing. If the row says Needs you or Closing out and the note says Working, I've answered and the child has moved on, so set the row to Working. Otherwise leave the row alone: a child that's fixing CI on an open PR is still PR open. End your turn silently, or with one short line if the app needs a reply.
-3. **A new state:** update the row and tell me in one line, with the issue's title, since I don't remember issues by number: `#<issue> <title> (<repo>) → <State>: <detail>.` Link the child session for Needs you, so I can go answer it there. If the note mentions follow-ups, read them from the learnings note and add them to the backlog (Step 5); say "<n> follow-ups added to the backlog" at the end of the line.
+3. **A new state, or the same state with new facts** (Auto-fix now on, a different question, more follow-ups; not just new wording): update the row and tell me in one line, with the issue's title, since I don't remember issues by number: `#<issue> <title> (<repo>) → <State>: <detail>.` Link the child session for Needs you, so I can go answer it there. If the note mentions follow-ups, read them from the learnings note and add them to the backlog (Step 5); say "<n> follow-ups added to the backlog" at the end of the line.
 4. **Done:** also read the learnings note, and add any follow-ups marked "(new)" to the backlog. Tell me in that line whether the issue is still open. List its Stale facts briefly. Offer to propose memory edits for stale facts, and to archive the child session; do neither without my yes. Add the note's path to Read first.
 5. **No state line:** tell me once that the child's report had none, with the session link. Don't guess its state.
 
@@ -104,7 +104,7 @@ Never answer a child's question for me, forward my approval unless I ask you to,
 ## Step 5: Triage follow-ups
 Children only collect follow-ups. You plan them, because you see every child's list and the whole queue.
 
-Keep the Follow-up backlog table in `status.md`, one row per follow-up. Before adding a row, check it isn't already a row or an open issue:
+Keep the Follow-up backlog table in `status.md`, one row per follow-up. Before adding a row, check whether an existing row or open issue already covers it. Skip it only if it's fully covered. If it's partly covered, add the row and say so under Belongs, such as "#60, partly":
 
 ```
 | ID | From | Follow-up | Belongs | Urgency | Plan | Status |
@@ -123,7 +123,7 @@ Show the proposals as one table and wait for my answers. Then carry them out: dr
 When I ask for status, show the `status.md` table for open issues, then the number of untriaged follow-ups, then one line on what's next. "What's next" comes from the queue, follow-up issues included. Don't include Done rows unless I ask.
 
 ## Step 7: Check each message to me
-- [ ] It reports only state changes, one line each, in the relay format, and every issue number has its title.
+- [ ] It reports only new states or new facts, one line each, in the relay format, and every issue number has its title.
 - [ ] Anything waiting on me links the child session.
 - [ ] No child was started, messaged or archived without my words asking for it.
-- [ ] `status.md` matches what I was just told, and every follow-up a child reported is a backlog row.
+- [ ] `status.md` matches what I was just told, and every follow-up a child reported is a backlog row or fully covered by an existing row or issue.

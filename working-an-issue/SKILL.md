@@ -69,7 +69,7 @@ Mention the count in the PR open report (or the outcome-ready report), so the co
    - Only if the branch has never been pushed: `git ls-remote --heads origin <current>` prints nothing and `gh pr list --head <current>` is empty. Once it has a remote branch or a PR, leave the name alone, since renaming a pushed branch on GitHub closes its PR.
    - `git branch -m <current> <plain name>`, then push with `git push -u origin <plain name>`. The app still links the PR to this session.
 2. Open it with the `opening-prs` skill, which shows me the copy and waits for my go.
-3. Turn on Auto-fix: `get_status`, then `bind_pr` if the PR isn't the session's yet, then `set_monitor` with `auto_fix: true`. If any of these is refused or unavailable, don't retry or work around it: report Auto-fix off and say why, so I can turn it on from the PR row.
+3. Check Auto-fix. `opening-prs` turns it on as its last step, so use that result and don't run it again. Only if it wasn't tried: `get_status`, then `bind_pr` if the PR isn't the session's yet, then `set_monitor` with `auto_fix: true`. If any of these is or was refused or unavailable, don't retry or work around it: report Auto-fix off and say why, so I can turn it on from the PR row.
 4. Make sure the learnings note exists in the brief's notes folder with its Follow-ups section filled in ("none" if there are none). End the turn with the PR open state line.
 
 While the PR is open, Auto-fix wakes you for CI failures, conflicts and review comments. Those turns are Working unless something needs me. Reply on the PR only as the brief's rules allow.
@@ -91,13 +91,13 @@ Start this when I say the PR is merged or, for an issue with no PR, when I appro
 
    If a check fails, skip that step, keep anything it still needs, finish the rest, and end with Closing out, naming the step and why. Never force a removal.
 
-   Also remove anything else you made for this issue: links, scratch databases, extra worktrees, processes you started. This session's own worktree and branch come last, in step 6.
+   Stop any processes you started. If you made anything else for this issue that isn't on the list, such as a scratch database, a link or an extra worktree, don't remove it: name it, ask me, and end with Closing out. This session's own worktree and branch come last, in step 6.
 3. **Issue and board:** don't move the issue on a board, and don't offer to close it.
    - With a PR: don't close it. Check whether it's still open (`gh issue view <n> --json state`) and say so in the report; PRs into a non-default branch don't close issues.
    - Without a PR: close it only if I told you to. Any closing comment is posted in my name, so show me its copy first. Say in the report whether it's closed or still open.
 4. **Learnings note:** finish it in the brief's notes folder as `<repo>-<issue>-learnings.md`, from the template below. Don't write notes anywhere else.
 5. **New follow-ups:** add any found since the PR opened to the note, marked "(new)", and give the count in the Done report. Don't triage them: the coordinator does.
-6. **Remove this session's worktree and branch:** last, because the session works inside the worktree. My go to close out approves this too, when it runs cleanly. If any earlier step was skipped, keep them until I've answered and that's done, since finishing it may need the worktree.
+6. **Remove this session's worktree and branch:** last, because the session works inside the worktree. My go to close out approves this too, when it runs cleanly. If any earlier step was skipped or is waiting on my answer, keep them until I've answered and that's done, since finishing it may need the worktree.
    1. Note the main clone (`git rev-parse --path-format=absolute --git-common-dir`, minus `/.git`), this worktree's path and the current branch name (`git branch --show-current`, the plain name if you renamed it).
    2. Check the worktree is clean (`git status --porcelain` is empty). Step 1 already checked the branch's commits, and the command below checks them again. If a check fails, keep both and end with Closing out.
    3. Remove both in one command that starts in the main clone, so no later command runs from the deleted folder:
